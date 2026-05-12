@@ -1,0 +1,306 @@
+/*
+This program (The Chameleon Mini Live Debugger) is free software written by
+Maxie Dion Schmidt: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+The complete license provided with source distributions of this library is
+available at the following link:
+https://github.com/maxieds/ChameleonMiniLiveDebugger
+*/
+
+apply plugin: 'com.android.application'
+
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+
+def getDateTimestamp() {
+
+    DateFormat df = new SimpleDateFormat("YYYY-MM-dd-HHmmss")
+    return new String(df.format(new Date()).toString())
+
+}
+
+def getVersionNameFull(String versionNameBase, String versionNameType) {
+
+    if (!versionNameType.equals("") && !versionNameType.toLowerCase().equals("release")) {
+        return String.format(Locale.getDefault(), "%s-%s", versionNameBase, versionNameType)
+    } else {
+        return versionNameBase
+    }
+
+}
+
+def getShellCommandOutput(String shellCmd) {
+
+    def cmdResult = ['bash', '-c', shellCmd].execute()
+    cmdResult.waitFor()
+    return cmdResult.text[0..-2]
+
+}
+
+def getGitCommitHash() {
+
+    return getShellCommandOutput("git show | head -n 1 | sed -e \"s/commit //\" | cut -c-12")
+
+}
+
+def getGitCommitDate() {
+
+    return getShellCommandOutput("git show | grep Date: | head -n 1 | sed -e \"s/Date:[ ]*//\"")
+
+}
+
+/* INFO: The gradle plugin with Android does not work, this is a shell command within the
+ *       standard system paths (make sure the antlr -- version 4.x.x -- command binary version matches
+ *       the runtime version in the implementation line below, or you will get errors).
+ */
+def generateAntlrJava(String grammarFile) {
+
+    def scriptRunCmd = "antlr -o app/src/main/antlr-gen -package 'com.maxieds.chameleonminilivedebugger.ScriptingAPI' -Dlanguage=Java" +
+            " -listener -visitor -long-messages -lib 'app/src/main/java/com/maxieds/chameleonminilivedebugger/ScriptingAPI'" +
+            " -Xexact-output-dir 'app/src/main/java/com/maxieds/chameleonminilivedebugger/ScriptingAPI/" + grammarFile + "'"
+    def cmdResult = ['bash', '-c', scriptRunCmd].execute()
+    cmdResult.waitFor()
+    return cmdResult.text
+
+}
+
+task cleanBuildDir {
+
+    delete rootProject.buildDir
+
+}
+clean.dependsOn cleanBuildDir
+
+task cleanPreBuildGenAntlr4JavaSources {
+
+    println '==> REMOVING OLD ANTLR4 JAVA SOURCES ...'
+    file(new File('app/src/main/antlr-gen')).deleteDir()
+    println '==> GENERATING ANTLR4 JAVA SOURCES ...'
+    file(new File('app/src/main/antlr-gen')).mkdirs()
+    generateAntlrJava("ChameleonScriptLexer.g4")
+    generateAntlrJava("ChameleonScriptParser.g4")
+
+}
+clean.dependsOn cleanPreBuildGenAntlr4JavaSources
+
+task verboseBuildLogs {
+
+    logging.captureStandardOutput LogLevel.DEBUG
+
+}
+preBuild.dependsOn verboseBuildLogs
+
+task preBuildGenAntlr4JavaSources {
+
+    println '==> REMOVING OLD ANTLR4 JAVA SOURCES ...'
+    file(new File('app/src/main/antlr-gen')).deleteDir()
+    println '==> GENERATING ANTLR4 JAVA SOURCES ...'
+    file(new File('app/src/main/antlr-gen')).mkdirs()
+    generateAntlrJava("ChameleonScriptLexer.g4")
+    generateAntlrJava("ChameleonScriptParser.g4")
+    outputs.upToDateWhen { false } /* Make the task run every time (no UP-TO-DATE skippage) */
+
+}
+preBuild.dependsOn cleanBuildDir
+preBuild.dependsOn preBuildGenAntlr4JavaSources
+
+android {
+
+    def int versionCodeBase = 8080
+    def int versionCodeRevision = 127
+    def String versionNameBase = "1.5.3"
+    def String versionNameType = "beta"
+    def String configBuildTimeStamp = getDateTimestamp()
+
+    defaultConfig {
+
+        applicationId "com.maxieds.chameleonminilivedebugger"
+
+        versionCode versionCodeRevision + versionCodeBase
+        versionName getVersionNameFull(versionNameBase, versionNameType)
+
+        minSdkVersion 26
+        targetSdkVersion 30
+        compileSdkVersion 31
+
+        multiDexEnabled true
+
+        buildConfigField "String", "GIT_COMMIT_HASH", "\"" + getGitCommitHash() + "\""
+        buildConfigField "String", "GIT_COMMIT_DATE", "\"" + getGitCommitDate() + "\""
+        buildConfigField "int", "VERSION_CODE_BASE", String.format(Locale.getDefault(), "%d", versionCodeBase)
+        buildConfigField "java.util.Locale", "DEFAULT_LOCALE", "java.util.Locale.ENGLISH"
+        buildConfigField "java.nio.charset.Charset", "DEFAULT_CHARSET", "java.nio.charset.StandardCharsets.UTF_8"
+        setProperty("archivesBaseName", "ChameleonMiniLiveDebugger-v$versionName-$versionCode-$configBuildTimeStamp")
+
+    }
+
+    lint {
+
+        abortOnError = false
+        checkAllWarnings = true
+        explainIssues = true
+        ignoreWarnings = false
+        warningsAsErrors = false
+
+    }
+
+    compileOptions {
+
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+
+    }
+
+    sourceSets {
+
+        main {
+
+            java {
+
+                srcDirs = [ 'src/main/java', 'src/main/antlr-gen' ]
+
+            }
+
+        }
+
+    }
+
+    buildTypes {
+
+        release {
+
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            crunchPngs false
+            debuggable false
+
+        }
+
+        debug {
+
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            crunchPngs false
+            debuggable true
+
+        }
+
+    }
+
+    flavorDimensions "mode"
+
+    productFlavors {
+
+        free {
+
+            versionNameSuffix   "-free"
+
+            dimension "mode"
+
+            buildConfigField "String",             "BUILD_TIMESTAMP", "\"" + configBuildTimeStamp + "\""
+            buildConfigField "boolean",            "PAID_APP_VERSION", "false"
+
+            resConfigs 'en', 'en_US', 'en_UK', 'de', 'fr', 'ru'
+
+            manifestPlaceholders = [
+                    appLabelDesc       : "@string/app_display_short_name",
+                    appIcon            : "@mipmap/chameleon_app_icon_round",
+                    appRoundIcon       : "@mipmap/chameleon_app_icon_round",
+                    appTheme           : "@style/AppThemeGreen",
+                    appDebug           : "false",
+                    installLocation    : "auto"
+            ]
+
+        }
+
+        paid {
+
+            applicationIdSuffix ".paid"
+            versionNameSuffix   "-paid"
+
+            dimension "mode"
+
+            buildConfigField "String",             "BUILD_TIMESTAMP", "\"" + configBuildTimeStamp + "\""
+            buildConfigField "boolean",            "PAID_APP_VERSION", "true"
+
+            resConfigs 'en', 'en_US', 'en_UK', 'de', 'fr', 'ru'
+
+            manifestPlaceholders = [
+                    appLabelDesc       : "@string/app_display_short_name_paid",
+                    appIcon            : "@mipmap/chameleon_app_icon_round_paid",
+                    appRoundIcon       : "@mipmap/chameleon_app_icon_round_paid",
+                    appTheme           : "@style/AppThemeGreenPaid",
+                    appDebug           : "false",
+                    installLocation    : "auto"
+            ]
+
+        }
+
+        packagingOptions {
+
+            exclude 'META-INF/DEPENDENCIES'
+            exclude 'META-INF/LICENSE'
+            exclude 'META-INF/LICENSE.txt'
+            exclude 'META-INF/license.txt'
+            exclude 'META-INF/NOTICE'
+            exclude 'META-INF/NOTICE.txt'
+            exclude 'META-INF/notice.txt'
+            exclude 'META-INF/ASL2.0'
+            exclude 'META-INF/androidx*'
+            exclude 'META-INF/android*'
+            exclude 'META-INF/com.google.android.*'
+
+        }
+
+    }
+
+    dependencies {
+
+        testImplementation 'junit:junit:4.12'
+
+        implementation fileTree(include: ['*.jar'], dir: 'libs')
+        implementation 'com.android.support.constraint:constraint-layout:2.0.2'
+        implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+        implementation 'androidx.appcompat:appcompat:1.2.0'
+        implementation 'com.google.android.material:material:1.3.0-beta01'
+        implementation 'org.apache.commons:commons-text:1.7'
+        implementation 'org.antlr:antlr4:4.9.2'
+        implementation 'org.antlr:antlr4-runtime:4.9.2'
+        implementation 'com.github.felHR85:UsbSerial:4.5.2'
+        implementation 'com.github.shawnlin013:NumberPicker:v2.4.12'
+        implementation 'com.github.maxieds:AndroidFilePickerLight:release-v22'
+
+    }
+
+    repositories {
+
+        jcenter()
+        google()
+        mavenCentral()
+
+        maven {
+
+            url "https://maven.google.com"
+            name 'Google'
+
+        }
+        maven {
+
+            url 'https://jitpack.io'
+            name 'JitPack.IO'
+
+        }
+
+    }
+
+}

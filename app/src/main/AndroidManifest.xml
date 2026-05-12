@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    This program (The Chameleon Mini Live Debugger) is free software written by
+    Maxie Dion Schmidt: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    The complete license provided with source distributions of this library is
+    available at the following link:
+    https://github.com/maxieds/ChameleonMiniLiveDebugger
+-->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.maxieds.chameleonminilivedebugger"
+    android:installLocation="preferExternal" >
+
+    <permission-group
+        android:name="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:label="@string/cmld_permgroup_minimal"
+        android:icon="${appRoundIcon}"
+        android:description="@string/cmld_permgroup_minimal"
+        />
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        android:permissionGroup="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:required="true"
+        />
+    <uses-permission
+        android:name="android.permission.USB_PERMISSION"
+        android:permissionGroup="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:required="true"
+        />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:permissionGroup="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:required="false"
+        android:maxSdkVersion="30"
+        />
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:permissionGroup="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:required="false"
+        android:maxSdkVersion="30"
+        />
+    <uses-permission
+        android:name="android.permission.VIBRATE"
+        android:permissionGroup="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:required="true"
+        />
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK"
+        android:permissionGroup="CMLD.permission-group.MINIMAL_APP_REQUIREMENTS"
+        android:required="false"
+        />
+
+
+    <permission-group
+        android:name="CMLD.permission-group.FILES_AND_STORAGE"
+        android:label="@string/cmld_permgroup_storage"
+        android:icon="${appRoundIcon}"
+        android:description="@string/cmld_permgroup_storage"
+        />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:permissionGroup="CMLD.permission-group.FILES_AND_STORAGE"
+        android:required="true"
+        />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:permissionGroup="CMLD.permission-group.FILES_AND_STORAGE"
+        android:required="true"
+        />
+
+    <permission-group
+        android:name="CMLD.permission-group.BLUETOOTH_COMPENDIA"
+        android:label="@string/cmld_permgroup_bluetooth"
+        android:icon="${appRoundIcon}"
+        android:description="@string/cmld_permgroup_bluetooth"
+        />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:permissionGroup="CMLD.permission-group.BLUETOOTH_COMPENDIA"
+        android:required="false"
+        android:maxSdkVersion="30"
+        />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:permissionGroup="CMLD.permission-group.BLUETOOTH_COMPENDIA"
+        android:required="false"
+        android:maxSdkVersion="30"
+        />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_CONNECT"
+        android:permissionGroup="CMLD.permission-group.BLUETOOTH_COMPENDIA"
+        android:required="false"
+        android:minSdkVersion="31"
+        />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADVERTISE"
+        android:permissionGroup="CMLD.permission-group.BLUETOOTH_COMPENDIA"
+        android:required="false"
+        android:minSdkVersion="31"
+        />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:permissionGroup="CMLD.permission-group.BLUETOOTH_COMPENDIA"
+        android:required="false"
+        android:minSdkVersion="31"
+        android:usesPermissionFlags="neverForLocation"
+        />
+
+    <uses-feature android:name="android.hardware.usb.host" android:required="true" />
+    <protected-broadcast android:name="android.hardware.usb.action.USB_STATE" />
+
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_admin" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.bluetooth.le" android:required="false" />
+
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- From the documentation at:
+         https://developer.android.com/guide/practices/screens-distribution
+    -->
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        />
+
+    <!-- From the documentation at:
+         https://developer.android.com/guide/practices/screens-distribution
+         https://developer.android.com/guide/topics/manifest/compatible-screens-element
+    -->
+    <compatible-screens>
+
+        <screen android:screenSize="small" android:screenDensity="ldpi" />
+        <screen android:screenSize="small" android:screenDensity="mdpi" />
+        <screen android:screenSize="small" android:screenDensity="hdpi" />
+        <screen android:screenSize="small" android:screenDensity="xhdpi" />
+        <screen android:screenSize="small" android:screenDensity="xxhdpi" />
+        <screen android:screenSize="small" android:screenDensity="xxxhdpi" />
+        <screen android:screenSize="small" android:screenDensity="280" />
+        <screen android:screenSize="small" android:screenDensity="360" />
+        <screen android:screenSize="small" android:screenDensity="420" />
+        <screen android:screenSize="small" android:screenDensity="480" />
+        <screen android:screenSize="small" android:screenDensity="560" />
+
+        <screen android:screenSize="normal" android:screenDensity="ldpi" />
+        <screen android:screenSize="normal" android:screenDensity="mdpi" />
+        <screen android:screenSize="normal" android:screenDensity="hdpi" />
+        <screen android:screenSize="normal" android:screenDensity="xhdpi" />
+        <screen android:screenSize="normal" android:screenDensity="xxhdpi" />
+        <screen android:screenSize="normal" android:screenDensity="xxxhdpi" />
+        <screen android:screenSize="normal" android:screenDensity="280" />
+        <screen android:screenSize="normal" android:screenDensity="360" />
+        <screen android:screenSize="normal" android:screenDensity="420" />
+        <screen android:screenSize="normal" android:screenDensity="480" />
+        <screen android:screenSize="normal" android:screenDensity="560" />
+
+        <screen android:screenSize="large" android:screenDensity="ldpi" />
+        <screen android:screenSize="large" android:screenDensity="mdpi" />
+        <screen android:screenSize="large" android:screenDensity="hdpi" />
+        <screen android:screenSize="large" android:screenDensity="xhdpi" />
+        <screen android:screenSize="large" android:screenDensity="xxhdpi" />
+        <screen android:screenSize="large" android:screenDensity="xxxhdpi" />
+        <screen android:screenSize="large" android:screenDensity="280" />
+        <screen android:screenSize="large" android:screenDensity="360" />
+        <screen android:screenSize="large" android:screenDensity="420" />
+        <screen android:screenSize="large" android:screenDensity="480" />
+        <screen android:screenSize="large" android:screenDensity="560" />
+
+        <screen android:screenSize="xlarge" android:screenDensity="ldpi" />
+        <screen android:screenSize="xlarge" android:screenDensity="mdpi" />
+        <screen android:screenSize="xlarge" android:screenDensity="hdpi" />
+        <screen android:screenSize="xlarge" android:screenDensity="xhdpi" />
+        <screen android:screenSize="xlarge" android:screenDensity="xxhdpi" />
+        <screen android:screenSize="xlarge" android:screenDensity="xxxhdpi" />
+        <screen android:screenSize="xlarge" android:screenDensity="280" />
+        <screen android:screenSize="xlarge" android:screenDensity="360" />
+        <screen android:screenSize="xlarge" android:screenDensity="420" />
+        <screen android:screenSize="xlarge" android:screenDensity="480" />
+        <screen android:screenSize="xlarge" android:screenDensity="560" />
+
+    </compatible-screens>
+
+    <application
+        android:name=".ChameleonMiniLiveDebuggerApplication"
+        android:description="@string/app_desc"
+        android:icon="${appIcon}"
+        android:label="${appLabelDesc}"
+        android:roundIcon="${appRoundIcon}"
+        android:theme="${appTheme}"
+        android:launchMode="singleTop"
+        android:noHistory="false"
+        android:excludeFromRecents="false"
+        android:testOnly="${appDebug}"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true"
+        android:manageSpaceActivity=".LiveLoggerActivity"
+        android:defaultToDeviceProtectedStorage="true"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="false"
+        android:allowBackup="true"
+        android:keepScreenOn="true"
+        android:installLocation="${installLocation}"
+        tools:replace="android:installLocation"
+        >
+
+        <uses-library
+            android:name="com.github.maxieds:AndroidFilePickerLight"
+            android:required="false"
+            />
+
+        <activity
+            android:name=".LiveLoggerActivity"
+            android:screenOrientation="nosensor"
+            android:alwaysRetainTaskState="true"
+            android:clearTaskOnLaunch="true"
+            android:hardwareAccelerated="true"
+            android:uiOptions="none"
+            android:configChanges="uiMode|orientation|keyboard|keyboardHidden|fontScale"
+            android:windowSoftInputMode="stateVisible|adjustResize"
+            android:stateNotNeeded="false"
+            android:exported="true"
+            android:resizeableActivity="false"
+            android:maxAspectRatio="2.4"
+            android:supportsPictureInPicture="false"
+            tools:node="merge"
+            >
+
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+                <action android:name="android.hardware.usb.action.USB_DEVICE_DETACHED" />
+                <action android:name="android.bluetooth.device.action.FOUND" />
+                <action android:name="android.hardware.usb.action.ACL_CONNECTED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <!--<category android:name="android.intent.category.HOME" />-->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/chameleon_usb_device_filter"
+                />
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_DETACHED"
+                android:resource="@xml/chameleon_usb_device_filter"
+                />
+            <meta-data
+                android:name="android.bluetooth.device.action.FOUND"
+                android:resource="@xml/chameleon_bluetooth_device_filter"
+                />
+            <meta-data
+                android:name="android.hardware.usb.action.ACL_CONNECTED"
+                android:resource="@xml/chameleon_bluetooth_device_filter"
+                />
+
+        </activity>
+
+        <!-- Implicit broadcasts are not allowed anymore in Android Oreo and later.
+             See: https://developer.android.com/about/versions/oreo/background#broadcasts
+
+        <receiver android:name=".BluetoothBroadcastReceiver">
+            <intent-filter android:priority="1000">
+                <action android:name="android.bluetooth.device.action.FOUND"/>
+                <action android:name="android.bluetooth.device.action.PAIRING_REQUEST"/>
+                <action android:name="android.bluetooth.device.action.BOND_STATE_CHANGED"/>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+                <action android:name="android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED"/>
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        -->
+
+        <activity
+            android:name=".CrashReportActivity"
+            android:screenOrientation="nosensor"
+            android:alwaysRetainTaskState="true"
+            android:clearTaskOnLaunch="true"
+            android:hardwareAccelerated="true"
+            android:uiOptions="none"
+            android:configChanges="uiMode|orientation|keyboard|keyboardHidden|fontScale"
+            android:windowSoftInputMode="stateVisible|adjustResize"
+            android:stateNotNeeded="true"
+            android:exported="true"
+            android:resizeableActivity="false"
+            android:maxAspectRatio="2.4"
+            android:supportsPictureInPicture="false"
+            tools:node="merge"
+            >
+
+            <intent-filter>
+                <action android:name=".CrashReportActivity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
