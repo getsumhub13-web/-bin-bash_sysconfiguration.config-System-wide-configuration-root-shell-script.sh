@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This program (The Chameleon Mini Live Debugger) is free software written by
+Maxie Dion Schmidt: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+The complete license provided with source distributions of this library is
+available at the following link:
+https://github.com/maxieds/ChameleonMiniLiveDebugger
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/tools_menu_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fadeScrollbars="false"
+        android:orientation="vertical"
+        android:scrollbarSize="25dp"
+        android:verticalScrollbarPosition="right">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_margin="3dp"
+            android:background="?colorAccentLog"
+            android:orientation="vertical"
+            android:padding="3dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="?colorPrimaryDark" />
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="1"
+                android:background="?colorPrimaryDarkLog"
+                android:drawableLeft="@drawable/android_phone_logo24"
+                android:drawablePadding="5dp"
+                android:gravity="center_vertical"
+                android:singleLine="true"
+                android:text="Connection Status: "
+                android:textAllCaps="true"
+                android:textStyle="bold|italic" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="?colorPrimaryDark" />
+
+            <GridLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="1dp"
+                android:background="?colorAccentLog"
+                android:columnCount="3"
+                android:padding="2dp">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|center_vertical"
+                    android:paddingRight="5dp"
+                    android:src="@drawable/bluetooth_icon24" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:singleLine="true"
+                    android:text="Bluetooth Connection: "
+                    android:textColor="?android:colorPrimaryDark"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:id="@+id/androidBluetoothStatusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="18dp"
+                    android:singleLine="true"
+                    android:text="Disabled"
+                    android:textColor="?android:colorPrimaryDark"
+                    android:textStyle="normal" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|center_vertical"
+                    android:paddingRight="5dp"
+                    android:src="@drawable/bluetooth_icon24"
+                    android:visibility="invisible" />
+
+                <Button
+                    android:id="@+id/androidBTSettingsButton"
+                    style="@style/GridButtonsNoWidth"
+                    android:layout_columnWeight="1"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawableLeft="@drawable/info_icon24"
+                    android:drawablePadding="3dp"
+                    android:text="BT Settings" />
+
+                <Button
+                    android:id="@+id/androidBTTroubleshootingButton"
+                    style="@style/GridButtonsNoWidth"
+                    android:layout_columnWeight="1"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawableLeft="@drawable/info_icon24"
+                    android:drawablePadding="3dp"
+                    android:text="BT Troubleshooting/Tips" />
+
+            </GridLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="?colorPrimaryDark" />
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="1"
+                android:background="?colorPrimaryDarkLog"
+                android:drawableLeft="@drawable/chameleon_device_logo24"
+                android:drawablePadding="5dp"
+                android:gravity="center_vertical"
+                android:singleLine="true"
+                android:text="Active Device Connection: "
+                android:textAllCaps="true"
+                android:textStyle="bold|italic" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="?colorPrimaryDark" />
+
+            <GridLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="1dp"
+                android:layout_marginVertical="4dp"
+                android:background="?colorAccentLog"
+                android:columnCount="3"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:paddingRight="3dp"
+                    android:src="@drawable/device_board_logo24" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:singleLine="true"
+                    android:text="Device Name: "
+                    android:textColor="?android:colorPrimaryDark"
+                    android:textStyle="bold|italic" />
+
+                <EditText
+                    android:id="@+id/slotNicknameText"
+                    android:layout_width="150dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:hint="Chameleon Mini Nickname"
+                    android:paddingLeft="4dp"
+                    android:singleLine="true"
+                    android:textColor="?colorPrimaryDarkLog"
+                    android:textSize="11sp" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingRight="3dp"
+                    android:src="@drawable/chameleon_type_logo24" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:singleLine="true"
+                    android:text="Chameleon Type: "
+                    android:textColor="?colorPrimaryDark"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:id="@+id/chameleonTypeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:paddingLeft="8dp"
+                    android:singleLine="true"
+                    android:text="Unknown"
+                    android:textColor="?colorPrimaryDark"
+                    android:textStyle="normal" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingRight="3dp"
+                    android:src="@drawable/serial_id_logo24" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:singleLine="true"
+                    android:text="Hardware Serial: "
+                    android:textColor="?colorPrimaryDark"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:id="@+id/hardwareSerialIDText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:paddingLeft="8dp"
+                    android:singleLine="true"
+                    android:text="None"
+                    android:textColor="?colorPrimaryDark"
+                    android:textStyle="normal" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingRight="3dp"
+                    android:src="@drawable/connection_status_logo24" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:singleLine="true"
+                    android:text="Connection Status: "
+                    android:textColor="?colorPrimaryDark"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:id="@+id/connectionStatusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:drawablePadding="3dp"
+                    android:paddingLeft="8dp"
+                    android:singleLine="true"
+                    android:text="Not connected"
+                    android:textColor="?colorPrimaryDark"
+                    android:textStyle="normal" />
+
+            </GridLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="?colorPrimaryDark" />
+
+            <GridLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="1dp"
+                android:layout_marginVertical="4dp"
+                android:background="?colorAccentLog"
+                android:columnCount="2"
+                android:padding="4dp">
+
+                <Button
+                    android:id="@+id/connectToDeviceButton"
+                    style="@style/GridButtonsNoWidth"
+                    android:layout_columnWeight="1"
+                    android:drawableLeft="@drawable/connect_button_logo24"
+                    android:text="Connect to Chameleon" />
+
+                <Button
+                    android:id="@+id/disconnectFromDeviceButton"
+                    style="@style/GridButtonsNoWidth"
+                    android:layout_columnWeight="1"
+                    android:drawableLeft="@drawable/disconnect_button_logo24"
+                    android:text="Disconnect Device" />
+
+            </GridLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

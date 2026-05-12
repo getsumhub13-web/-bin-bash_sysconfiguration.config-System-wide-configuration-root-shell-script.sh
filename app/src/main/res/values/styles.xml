@@ -1,0 +1,324 @@
+<!--
+This program (The Chameleon Mini Live Debugger) is free software written by
+Maxie Dion Schmidt: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+The complete license provided with source distributions of this library is
+available at the following link:
+https://github.com/maxieds/ChameleonMiniLiveDebugger
+-->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:actionBarStyle">@style/ActionBarTheme</item>
+        <item name="android:popupTheme">@style/SpinnerTheme</item>
+        <item name="deviceStatusBarBackgroundColor">#4C5147</item>
+        <item name="deviceStatusBarTextColor">#ffffff</item>
+        <item name="deviceStatusBarDividerColor">#ffffff</item>
+        <item name="actionBarBackgroundColor">#1D1F20</item>
+        <item name="colorAboutTextColor">#000000</item>
+        <item name="android:textColorPrimary">#000000</item>
+        <item name="android:actionOverflowButtonStyle">@style/Actionbar.PopupTheme</item>
+        <item name="android:contextPopupMenuStyle">@style/Actionbar.PopupTheme</item>
+        <item name="android:actionBarPopupTheme">@style/ActionBarTheme</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+        <item name="android:actionButtonStyle">@style/Actionbar.PopupTheme</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+
+    <style name="AppThemeGreen" parent="@style/AppTheme">
+        <item name="colorPrimary">@color/AppThemeGreen_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeGreen_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeGreen_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeGreen_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeGreen_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeGreen_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeGreen_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_rainbow2</item>
+    </style>
+
+    <style name="AppThemeGreenPaid" parent="@style/AppTheme">
+        <item name="colorPrimary">@color/AppThemeGreen_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeGreen_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeGreen_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeGreen_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeGreen_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeGreen_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeGreen_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_rainbow2</item>
+    </style>
+
+    <style name="AppThemeChicky" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeChicky_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeChicky_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeChicky_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeChicky_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeChicky_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeChicky_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeChicky_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_chicky</item>
+    </style>
+
+    <style name="AppThemeFrosty" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeFrosty_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeFrosty_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeFrosty_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeFrosty_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeFrosty_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeFrosty_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeFrosty_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_frosty</item>
+    </style>
+
+    <style name="AppThemePurple" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemePurple_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemePurple_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemePurple_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemePurple_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemePurple_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemePurple_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemePurple_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_purple</item>
+    </style>
+
+    <style name="AppThemeRedmond" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeRedmond_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeRedmond_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeRedmond_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeRedmond_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeRedmond_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeRedmond_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeRedmond_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonicon32_redmond</item>
+    </style>
+
+    <style name="AppThemeSunshine" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeSunshine_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeSunshine_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeSunshine_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeSunshine_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeSunshine_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeSunshine_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeSunshine_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_sunshine</item>
+    </style>
+
+    <style name="AppThemeBlack" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeBlack_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeBlack_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeBlack_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeBlack_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeBlack_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeBlack_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeBlack_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_black</item>
+    </style>
+
+    <style name="AppThemeTeal" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeTeal_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeTeal_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeTeal_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeTeal_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeTeal_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeTeal_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeTeal_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_teal</item>
+    </style>
+
+    <style name="AppThemeLinuxGreenOnBlack" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeLinuxGreenOnBlack_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeLinuxGreenOnBlack_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeLinuxGreenOnBlack_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeLinuxGreenOnBlack_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeLinuxGreenOnBlack_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeLinuxGreenOnBlack_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeLinuxGreenOnBlack_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_linuxgob</item>
+    </style>
+
+    <style name="AppThemeWinter" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeWinter_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeWinter_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeWinter_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeWinter_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeWinter_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeWinter_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeWinter_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonicon32_winter</item>
+    </style>
+
+    <style name="AppThemeUrbanaDesfire" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeUrbanaDesfire_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeUrbanaDesfire_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeUrbanaDesfire_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeUrbanaDesfire_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeUrbanaDesfire_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeUrbanaDesfire_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeUrbanaDesfire_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonicon32_desfire</item>
+    </style>
+
+    <style name="AppThemeAtlanta" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeAtlanta_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeAtlanta_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeAtlanta_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeAtlanta_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeAtlanta_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeAtlanta_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeAtlanta_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonicon32_atlanta</item>
+    </style>
+
+    <style name="AppThemeRaspberryPI" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeRaspberryPI_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeRaspberryPI_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeRaspberryPI_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeRaspberryPI_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeRaspberryPI_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeRaspberryPI_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeRaspberryPI_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_red</item>
+    </style>
+
+    <style name="AppThemeDesertSunshine" parent="AppTheme">
+        <item name="colorPrimary">@color/AppThemeDesertSunshine_colorPrimary</item>
+        <item name="colorPrimaryDark">@color/AppThemeDesertSunshine_colorPrimaryDark</item>
+        <item name="colorAccent">@color/AppThemeDesertSunshine_colorAccent</item>
+        <item name="colorPrimaryDarkLog">@color/AppThemeDesertSunshine_colorPrimaryDarkLog</item>
+        <item name="colorAccentLog">@color/AppThemeDesertSunshine_colorAccentLog</item>
+        <item name="colorAccentHighlight">@color/AppThemeDesertSunshine_colorAccentHighlight</item>
+        <item name="colorAboutLinkColor">@color/AppThemeDesertSunshine_colorAboutLinkColor</item>
+        <item name="actionBarLeftLogoIcon">@drawable/chameleonlogo32_desert_sunshine</item>
+    </style>
+
+    <style name="SpinnerTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:background">?colorAccentHighlight</item>
+        <item name="buttonStyle">@style/AboutButtonTheme</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="AboutButtonTheme" parent="AppTheme">
+        <item name="android:textColor">?colorAboutTextColor</item>
+        <item name="android:background">?colorAccentHighlight</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="LogDataUITheme" parent="AppTheme">
+        <item name="android:background">?colorPrimaryDarkLog</item>
+        <item name="android:colorPrimary">?colorPrimary</item>
+        <item name="android:colorPrimaryDark">?colorPrimaryDark</item>
+        <item name="android:colorAccent">?colorAccent</item>
+    </style>
+
+    <style name="ActionBarTheme" parent="Base.Theme.AppCompat.Light.DarkActionBar">
+        <item name="logo">?actionBarLeftLogoIcon</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:background">?actionBarBackgroundColor</item>
+        <item name="android:textColorPrimary">#ffffff</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:subtitleTextColor">#dcdcdc</item>
+        <item name="android:contentInsetEnd">5dp</item>
+        <item name="android:contentInsetStart">7dp</item>
+        <item name="android:contentInsetLeft">7dp</item>
+        <item name="android:titleMarginStart">15dp</item>
+        <item name="android:titleTextStyle">@style/Actionbar.TitleText</item>
+        <item name="android:actionOverflowMenuStyle">@style/Actionbar.PopupTheme</item>
+        <item name="android:subtitleTextStyle">@style/Actionbar.TitleText</item>
+        <item name="android:textColorSecondary">#ffffff</item>
+    </style>
+
+    <style name="Actionbar.TitleText" parent="Base.Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:textColorPrimary">#ffffff</item>
+        <item name="android:textSize">6sp</item>
+    </style>
+
+    <style name="Actionbar.PopupTheme" parent="Base.Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:enabled">true</item>
+        <item name="android:visible">true</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">#000000</item>
+        <item name="android:background">?colorAccentHighlight</item>
+        <item name="android:title">Theme Selections:</item>
+        <item name="android:checkedTextViewStyle">@style/MenuCheckedStyle</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingLeft">5dp</item>
+        <item name="android:itemPadding">0dp</item>
+        <item name="android:textAppearanceListItemSmall">?attr/textAppearanceSmallPopupMenu</item>
+        <item name="android:layout_margin">0dp</item>
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="android:layout_marginBottom">0dp</item>
+        <item name="android:inset">0dp</item>
+        <item name="android:gravity">left|center_vertical</item>
+        <item name="android:textStyle">bold|italic</item>
+        <item name="android:drawableStart">@drawable/thememarker24</item>
+        <item name="android:drawablePadding">5dp</item>
+        <item name="android:maxHeight">0dp</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="MenuCheckedStyle" parent="Actionbar.PopupTheme">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?colorAboutLinkColor</item>
+        <item name="android:background">?colorAccent</item>
+        <item name="android:textStyle">bold|italic</item>
+        <item name="android:drawableRight">@drawable/menucheck48</item>
+        <item name="android:itemTextAppearance">?android:attr/textAppearanceLarge</item>
+    </style>
+
+    <style name="GridButtons">
+        <item name="android:background">?colorAccentLog</item>
+        <item name="android:maxButtonHeight">8dp</item>
+        <item name="android:layout_columnWeight">0.25</item>
+        <item name="android:layout_width">100dp</item>
+        <item name="android:maxHeight">40dp</item>
+        <item name="android:layout_weight">0.29</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">normal|bold</item>`
+    </style>
+
+    <style name="GridButtonsNoWidth">
+        <item name="android:background">?colorAccentLog</item>
+        <item name="android:maxButtonHeight">8dp</item>
+        <item name="android:maxHeight">40dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">normal|bold</item>
+    </style>
+
+    <style name="ColorHighlightButtons">
+        <item name="android:maxButtonHeight">8dp</item>
+        <item name="android:layout_columnWeight">0.075</item>
+        <item name="android:layout_width">15dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_weight">0.075</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">normal|bold</item>
+    </style>
+
+    <style name="CheckBoxTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorControlNormal">?attr/colorPrimaryDark</item>
+        <item name="colorControlActivated">?attr/colorPrimaryDark</item>
+        <item name="buttonTint">?attr/colorPrimaryDark</item>
+    </style>
+
+    <style name="SpinnerTextSmall" parent="Widget.AppCompat.Light.DropDownItem.Spinner">
+        <item name="android:paddingStart">1dp</item>
+        <item name="android:paddingEnd">1dp</item>
+        <item name="android:textColor">?attr/colorPrimaryDark</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal|italic</item>
+        <item name="android:typeface">monospace</item>
+    </style>
+
+</resources>

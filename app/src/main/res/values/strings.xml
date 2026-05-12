@@ -1,0 +1,337 @@
+<!--
+This program (The Chameleon Mini Live Debugger) is free software written by
+Maxie Dion Schmidt: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+The complete license provided with source distributions of this library is
+available at the following link:
+https://github.com/maxieds/ChameleonMiniLiveDebugger
+-->
+
+<resources>
+    <string name="app_name">Chameleon Mini Live Debugger</string>
+    <string name="app_display_short_name">CMLD</string>
+    <string name="app_display_short_name_paid">CMLD (Paid)</string>
+    <string name="app_name_file_picker">Chameleon Mini Live Debugger (File Chooser Activity)</string>
+    <string name="app_desc">GUI and portable logging interface for the Chameleon Mini NFC pentesting boards</string>
+    <string name="appInitialUserGreetingMsg">
+               A detailed man page and instructions for using the
+               \nChameleon Mini Live Debugger (CMLD) are on the WIKI:
+               \nhttps://github.com/maxieds/ChameleonMiniLiveDebugger/wiki
+    </string>
+    <string name="appPaidFlavorDisclaimerEULA">
+               This program is distributed in the hope that it will be useful,
+               \nbut WITHOUT ANY WARRANTY; without even the implied warranty of
+               \nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+               \n\nThe developer is not liable for any damages arising in contract
+               \ntort or otherwise from the use or inability to use this software.
+    </string>
+    <string name="appCrashReportStatusMsg">
+        An unknown error happened in the application!
+        Please submit a new issue report to let the developer know there is a problem.
+    </string>
+
+    <string name="cmld_permgroup_minimal">Enables basic functionality (all fairly harmless or routine)</string>
+    <string name="cmld_permgroup_storage">Filesystem and storage access permissions</string>
+    <string name="cmld_permgroup_bluetooth">Required for users with BlueTooth BLE devices (experimental)</string>
+
+    <string name="filePickerTitleTextSelectFolder">Select next folder path</string>
+    <string name="filePickerTitleTextSelectFile">Select next file</string>
+    <string name="filePickerNavbarPrefixText">Goto Nav:</string>
+    <string name="filePickerDoneActionText">Select</string>
+    <string name="filePickerCancelActionText">Go Back</string>
+
+    <string name="appGuiTabLogContentDesc">
+               Display, edit and search live logging messages and Chameleon terminal command output.
+    </string>
+    <string name="appGuiTabToolsContentDesc">
+               Send, receive and configure settings on the attached Chameleon device.
+    </string>
+    <string name="appGuiTabExportContentDesc">
+               Import, export and download logs and tag binary dump data.
+    </string>
+    <string name="appGuiTabScriptingContentDesc">
+               Run batches of Chameleon commands using the built-in mini scripting language.
+    </string>
+    <string name="appGuiTabConfigContentDesc">
+               Configure settings within the application.
+    </string>
+
+    <string name="btPermsRequiredMsg">CMLD does not have permission to use Bluetooth. Enable them in the system settings app.</string>
+
+    <string name="aboutapp">
+        &lt;h1>About the CMLD application&lt;/h1>
+        This application is copyright (&lt;i>© 2017-2020&lt;/i>) and developed in the free time of its author Maxie D. Schmidt
+        (&lt;a href="mailto:maxieds@gmail.com">maxieds@gmail.com&lt;/a>).
+        For all reasonable non-commercial applications this Android application is free to use and modify under the
+        GPL provided a link to the original project webpage and the author information remain intact in the revisions:
+        &lt;a href="https://github.com/maxieds/ChameleonMiniLiveDebugger">maxieds/ChameleonMiniLiveDebugger&lt;/a>.&lt;br/>&lt;br/>
+
+        &lt;h1>Information about the current build&lt;/h1>
+        &lt;ul>
+            &lt;li>The Android version of the application is &lt;i>build version &lt;b>%%ANDROID_VERSION_CODE%% =
+            %%ANDROID_VERSION_CODE_DEMUX%%&lt;/b>&lt;/i>&lt;/li>
+            &lt;li>Android revision &lt;b>&lt;i>%%ANDROID_VERSION_NAME%%&lt;/b>&lt;/i>&lt;/li>
+            &lt;li>Application build flavor &lt;b>&lt;i>%%ANDROID_FLAVOR_NAME%%&lt;/b>&lt;/i>&lt;/li>
+            &lt;li>Git revision &lt;b>&lt;i>%%GIT_COMMIT_HASH%%&lt;/b>&lt;/i> commited at &lt;b>&lt;i>%%GIT_COMMIT_DATE%%&lt;/b>&lt;/i>&lt;/li>
+        &lt;/ul>
+
+        &lt;h1>Documentation and Support&lt;/h1>
+        Official documentation for the CMLD application is found on the project
+        &lt;a href="https://github.com/maxieds/ChameleonMiniLiveDebugger/wiki">WIKI webpage&lt;/a>. Though the developer has made
+        a sincere effort to keep most of the user interface and the command buttons self explanatory after some mild tinkering
+        with the Chameleon Mini devices. Testing data, feedback, and future feature requests can all be compiled
+        &lt;a href="https://github.com/maxieds/ChameleonMiniLiveDebugger/issues">here&lt;/a> in the official issues queue.
+
+        &lt;h1>Credits&lt;/h1>
+        The author thanks
+        users, labs and Chameleon Mini device resalers who have donated time and hardware to helping me keep this
+        CMLD application running at high quality. Donations of Chameleon Mini hardware have been made available to the
+        developer of this application at free or reduced cost by the following contributors and third parties:
+        &lt;ul>
+            &lt;li>The &lt;b>&lt;i>&lt;u>KAOS team&lt;/u>&lt;/b>&lt;/i> (Kasper and Oswald) and original proprietors of the Chameleon RevG hardware / firmware (&lt;a href="https://shop.kasper.it/">their retail site&lt;/a>)&lt;/li>
+            &lt;li>The &lt;b>&lt;i>&lt;u>Lab401 team&lt;/u>&lt;/b>&lt;/i> who have customized the Chameleom RevG devices into the Proxgrind revisions (with Bluetooth) and the Tiny variations (&lt;a href="https://www.facebook.com/pages/category/Electronics/Lab401-306470190007231/">their social media profile&lt;/a>)&lt;/b>&lt;/i>&lt;/li>
+            &lt;li>The &lt;b>&lt;i>&lt;u>Steve O\'Shea&lt;/u>&lt;/b>&lt;/i> for providing recent bluetooth enabled devices for testing and ensuring forthcoming wireless connection support in the app (&lt;a href="https://apsystems.com.sg">Advanced Processing Systems Pte Ltd.&lt;/a>)&lt;/b>&lt;/i>&lt;/li>
+        &lt;/ul>
+        &lt;br/>
+        The pretty freeware icons used by the app were obtained from &lt;a href="flaticon.com">flaticon.com&lt;/a> and their
+        lovely sized transparent PNG enabled conversions of these images to standard sizes. The GIMP image editor on
+        Linux has also been used to create custom icons and colored logos for this application.
+    </string>
+    <string name="privacyhtml">
+        &lt;h1>User Privacy Policy&lt;/h1>
+        A privacy policy for the application is now required and has been posted at the following link for the
+        benefit of users:
+        &lt;a href="https://github.com/maxieds/ChameleonMiniLiveDebugger/wiki/UserPrivacyPolicy">UserPrivacyPolicy&lt;/a>.
+        If you have discovered this app by a search on the Google Play Store, notice that unmodified developer signed
+        binaries are provided by the developer on the
+        &lt;a href="https://github.com/maxieds/ChameleonMiniLiveDebugger/releases/latest">project latest releases&lt;/a> page on GitHub.
+    </string>
+    <string name="apphtmlheader">&lt;html>&lt;head>&lt;style>a { text-decoration: underline; color: %%ABOUTLINKCOLOR%%; font-weight: bold; font-style: italic; }&lt;/style>&lt;/head>&lt;body></string>
+    <string name="apphtmlfooter">&lt;/body>&lt;/html></string>
+    <string name="chameleonCmdAppendixTroubleshooting">
+        Note that all of the different variations of the Chameleon Mini hardware devices do not all support the same
+        commands. The commands supported by the device are programmed into the firmware that must be flashed onto the
+        Chameleon device before you can use it.\n\n
+        In particular, if you try to run a command with this CMLD application, and it fails for some reason, then most
+        likely the device firmware you are using does not support this command. Some commands also require that they be
+        run in a READER mode, whereas some commands must be run while the current active slot on the Chameleon is set to
+        a configuration in SNIFFER mode.
+    </string>
+    <string name="chameleonScriptingForthcomingFeatures">
+        The complete scripting functionality will be added in a future release of the CMLD application.
+        For now there is only this placeholder available. A planned and proposed feature set for this
+        batch or shell script like capability is described at the next project link:\n
+        https://github.com/maxieds/ChameleonMiniLiveDebugger/projects/3\n\n
+        Planned features include the following:\n
+        • A logger tab like feature to view the script runtime output\n
+        • A gdb debugger like window to view the post execution variable\n
+          values set in the script
+    </string>
+    <string name="chameleonConfigAppendixTroubleshooting">
+        A complete list of supported configurations is available from within the Tools | Config Slots tab for each
+        of the slots available on the device.
+    </string>
+    <string name="apduEntryInstructions">
+        Enter the APDU component bytes manually into the following box.\n\n
+        The bytes are in hexadecimal in the following order: \n
+        [CLA | INS | P1 | P2 | DATA-BYTES]\n\n
+        Notes on the input data:\n
+        • Note that the LE/LC fields found in wrapped APDUs should not be\n
+          included and will be calculated based on your input later.\n
+        • Bytes specified with \'xx\' will be ignored and the previously\n
+          selected values in the assembled APDU bytes are preserved.
+    </string>
+
+    <string name="bluetoothTroubleshootingInstructionsHTML">
+        &lt;h1>Bluetooth Troubleshooting / Tips:&lt;/h1>
+        &lt;ul>
+            &lt;li>Enable &lt;b>&lt;i>Bluetooth&lt;/b>&lt;/i> (&lt;b>&lt;i>BT&lt;/b>&lt;/i>) on the phone&lt;/li>
+            &lt;li>Give CMLD BT permissions in the system Settings app:&lt;br/>
+                &lt;i>Settings &gt; App info &gt; CMLD &gt; Permissions&lt;/i>&lt;/li>
+            &lt;li>If the device is &lt;b>&lt;u>FACTORY NEW&lt;/u>&lt;/b>, you will need to
+                flash/update the BT firmware from the
+                manufacturer on the Chameleon first...&lt;br/>
+                This &lt;b>&lt;u>IS NOT&lt;/u>&lt;/b> the same as flashing the\n
+                Chameleon with the firmware (software) binary&lt;/li>
+            &lt;li>Make sure the Chameleon Mini is powered on while pressing button A&lt;/li>
+            &lt;li>For Proxgrind Chameleon Tiny devices:&lt;br/>
+                Make sure you have &lt;i>charged the device&lt;/i> for
+                &lt;b>10-15 minutes>&lt;/b> prior to connecting to phone&lt;/li>
+            &lt;li>The Chameleon cannot be connected over BT
+                (or USB) to another app running on the phone.
+                Make sure that there are no other Android apps running
+                that are trying to claim Bluetooth devices.&lt;/li>
+            &lt;li>As a last resort, if all other troubleshooting tips have not worked, you can try
+                manually removing the attached Chameleon BT device from the list of Android system
+                paired devices and then reinitiate the pairing process. This operation can be done via the
+                GUI found at: &lt;code>Settings &lt;&lt; Connected devices &lt;&lt; Bluetooth &lt;&lt;
+                Unpair device by selecting \'Forget\' from cog-icon list&lt;/code>&lt;/li>
+        &lt;/ul>
+    </string>
+    <string name="bluetoothExtraConfigInstructions">
+        PRESS AND HOLD button \'A\' for at least 15 seconds while we connect the device.
+        \n\n
+        RELEASE the button after the \'Pair\' dialog is displayed. Then click to pair.
+    </string>
+    <string name="bluetoothEnableConnectionInstructions">
+        Bluetooth (BT) devices are available. Enable BT connections in the Settings|General tab.
+        Information about troubleshooting Chameleon Mini devices over BT are available in the
+        Settings|Devices tab.
+    </string>
+
+    <string-array name="RButtonOptions">
+        <item>RBUTTON</item>
+        <item>NONE</item>
+        <item>UID_RANDOM</item>
+        <item>UID_LEFT_INCREMENT</item>
+        <item>UID_RIGHT_INCREMENT</item>
+        <item>UID_LEFT_DECREMENT</item>
+        <item>UID_RIGHT_DECREMENT</item>
+        <item>CYCLE_SETTINGS</item>
+        <item>STORE_MEM</item>
+        <item>RECALL_MEM</item>
+        <item>TOGGLE_FIELD</item>
+        <item>STORE_LOG</item>
+    </string-array>
+
+    <string-array name="RButtonLongOptions">
+        <item>RBUTTON_LONG</item>
+        <item>NONE</item>
+        <item>UID_RANDOM</item>
+        <item>UID_LEFT_INCREMENT</item>
+        <item>UID_RIGHT_INCREMENT</item>
+        <item>UID_LEFT_DECREMENT</item>
+        <item>UID_RIGHT_DECREMENT</item>
+        <item>CYCLE_SETTINGS</item>
+        <item>STORE_MEM</item>
+        <item>RECALL_MEM</item>
+        <item>TOGGLE_FIELD</item>
+        <item>STORE_LOG</item>
+    </string-array>
+
+    <string-array name="LButtonOptions">
+        <item>LBUTTON</item>
+        <item>NONE</item>
+        <item>UID_RANDOM</item>
+        <item>UID_LEFT_INCREMENT</item>
+        <item>UID_RIGHT_INCREMENT</item>
+        <item>UID_LEFT_DECREMENT</item>
+        <item>UID_RIGHT_DECREMENT</item>
+        <item>CYCLE_SETTINGS</item>
+        <item>STORE_MEM</item>
+        <item>RECALL_MEM</item>
+        <item>TOGGLE_FIELD</item>
+        <item>STORE_LOG</item>
+    </string-array>
+
+    <string-array name="LButtonLongOptions">
+        <item>LBUTTON_LONG</item>
+        <item>NONE</item>
+        <item>UID_RANDOM</item>
+        <item>UID_LEFT_INCREMENT</item>
+        <item>UID_RIGHT_INCREMENT</item>
+        <item>UID_LEFT_DECREMENT</item>
+        <item>UID_RIGHT_DECREMENT</item>
+        <item>CYCLE_SETTINGS</item>
+        <item>STORE_MEM</item>
+        <item>RECALL_MEM</item>
+        <item>TOGGLE_FIELD</item>
+        <item>STORE_LOG</item>
+    </string-array>
+
+    <string-array name="LEDRedOptions">
+        <item>LEDRED</item>
+        <item>NONE</item>
+        <item>POWERED</item>
+        <item>TERMINAL_CONN</item>
+        <item>TERMINAL_RXTX</item>
+        <item>SETTING_CHANGE</item>
+        <item>MEMORY_STORED</item>
+        <item>MEMORY_CHANGED</item>
+        <item>CODEC_RX</item>
+        <item>CODEC_TX</item>
+        <item>FIELD_DETECTED</item>
+        <item>LOGMEM_FULL</item>
+    </string-array>
+
+    <string-array name="LEDGreenOptions">
+        <item>LEDGREEN</item>
+        <item>NONE</item>
+        <item>POWERED</item>
+        <item>TERMINAL_CONN</item>
+        <item>TERMINAL_RXTX</item>
+        <item>SETTING_CHANGE</item>
+        <item>MEMORY_STORED</item>
+        <item>MEMORY_CHANGED</item>
+        <item>CODEC_RX</item>
+        <item>CODEC_TX</item>
+        <item>FIELD_DETECTED</item>
+        <item>LOGMEM_FULL</item>
+    </string-array>
+
+    <string-array name="ButtonMyRevEBoards">
+        <item>BUTTON_REVE</item>
+        <item>NONE</item>
+        <item>RANDOM_UID</item>
+        <item>UID_LEFT_INCREMENT</item>
+        <item>UID_RIGHT_INCREMENT</item>
+        <item>UID_LEFT_DECREMENT</item>
+        <item>UID_RIGHT_DECREMENT</item>
+        <item>SWITCHCARD</item>
+    </string-array>
+
+    <string-array name="LogModeOptions">
+        <item>LIVE</item>
+        <item>LIVE-NOTIFY</item>
+        <item>MEMORY</item>
+        <item>OFF</item>
+        <item>OFF-NOTIFY</item>
+    </string-array>
+
+    <string-array name="FullTagConfigModes">
+        <item>NONE</item>
+        <item>EM4233</item>
+        <item>ISO14443A_SNIFF</item>
+        <item>ISO14443A_READER</item>
+        <item>ISO15693_SNIFF</item>
+        <item>MF_CLASSIC_1K</item>
+        <item>MF_CLASSIC_1K_7B</item>
+        <item>MF_CLASSIC_4K</item>
+        <item>MF_CLASSIC_4K_7B</item>
+        <item>MF_CLASSIC_MINI_4B</item>
+        <item>MF_DESFIRE</item>
+        <item>MF_DETECTION</item>
+        <item>MF_DETECTION_4K</item>
+        <item>MF_ULTRALIGHT</item>
+        <item>MF_ULTRALIGHT_C</item>
+        <item>MF_ULTRALIGHT_EV1_80B</item>
+        <item>MF_ULTRALIGHT_EV1_164B</item>
+        <item>NTAG215</item>
+        <item>SL2S2002</item>
+        <item>TITAGITSTANDARD</item>
+        <item>VICINITY</item>
+    </string-array>
+
+    <string-array name="LoggingLevelThresholdSettings">
+        <item>VERBOSE</item>
+        <item>DEBUG</item>
+        <item>INFO</item>
+        <item>WARNING</item>
+        <item>ERROR</item>
+    </string-array>
+
+    <string-array name="BluetoothConnectionPriority">
+        <item>BALANCED</item>
+        <item>HIGH</item>
+        <item>LOW POWER</item>
+    </string-array>
+
+</resources>
